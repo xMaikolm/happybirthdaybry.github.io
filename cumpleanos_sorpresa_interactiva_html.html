@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Cumpleaños Bry 🎂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background: radial-gradient(circle at top, #1f1f3d, #070710 70%);
+      color:white;
+      overflow-x:hidden;
+      min-height:100vh;
+    }
+
+    .stars{
+      position:fixed;
+      width:100%;
+      height:100%;
+      top:0;
+      left:0;
+      overflow:hidden;
+      z-index:-1;
+    }
+
+    .star{
+      position:absolute;
+      width:2px;
+      height:2px;
+      background:white;
+      border-radius:50%;
+      animation: twinkle 3s infinite;
+    }
+
+    @keyframes twinkle{
+      0%,100%{opacity:0.2;}
+      50%{opacity:1;}
+    }
+
+    .container{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      min-height:100vh;
+      padding:40px 20px;
+      text-align:center;
+    }
+
+    .intro{
+      animation: fadeIn 2s ease;
+    }
+
+    .small-text{
+      font-size:1.1rem;
+      opacity:0.8;
+      margin-bottom:15px;
+      letter-spacing:2px;
+    }
+
+    .title{
+      font-size:4rem;
+      font-weight:700;
+      background: linear-gradient(90deg,#ffffff,#ffd6f7,#ffd700);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      margin-bottom:20px;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow{
+      from{filter:drop-shadow(0 0 10px rgba(255,255,255,0.2));}
+      to{filter:drop-shadow(0 0 25px rgba(255,215,0,0.8));}
+    }
+
+    .message{
+      max-width:700px;
+      font-size:1.1rem;
+      line-height:1.8;
+      opacity:0.92;
+      margin-bottom:35px;
+    }
+
+    .btn{
+      padding:14px 35px;
+      border:none;
+      border-radius:50px;
+      background:linear-gradient(90deg,#ff4ecd,#7d7dff);
+      color:white;
+      font-size:1rem;
+      cursor:pointer;
+      transition:0.3s ease;
+      box-shadow:0 10px 30px rgba(255,0,180,0.3);
+    }
+
+    .btn:hover{
+      transform:translateY(-4px) scale(1.03);
+      box-shadow:0 15px 35px rgba(255,0,180,0.5);
+    }
+
+    .gallery{
+      margin-top:80px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      gap:20px;
+      width:100%;
+      max-width:1100px;
+    }
+
+    .photo{
+      position:relative;
+      overflow:hidden;
+      border-radius:25px;
+      backdrop-filter:blur(10px);
+      background:rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.08);
+      transition:0.4s ease;
+      height:320px;
+    }
+
+    .photo:hover{
+      transform:translateY(-10px) scale(1.02);
+    }
+
+    .photo img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+
+
+    .footer{
+      margin-top:70px;
+      opacity:0.6;
+      font-size:0.95rem;
+    }
+
+    .typing{
+      border-right:3px solid white;
+      white-space:nowrap;
+      overflow:hidden;
+      animation:typing 4s steps(30,end), blink 0.8s infinite;
+      width:fit-content;
+      margin:auto;
+    }
+
+    @keyframes typing{
+      from{width:0;}
+      to{width:100%;}
+    }
+
+    @keyframes blink{
+      50%{border-color:transparent;}
+    }
+
+    @keyframes fadeIn{
+      from{opacity:0;transform:translateY(30px);}
+      to{opacity:1;transform:translateY(0);}
+    }
+
+    .confetti{
+      position:fixed;
+      width:10px;
+      height:10px;
+      top:-10px;
+      animation:fall linear forwards;
+      z-index:999;
+    }
+
+    @keyframes fall{
+      to{
+        transform:translateY(110vh) rotate(720deg);
+        opacity:0;
+      }
+    }
+
+    audio{
+      display:none;
+    }
+
+    @media(max-width:768px){
+      .title{
+        font-size:2.6rem;
+      }
+
+      .message{
+        font-size:1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stars" id="stars"></div>
+
+  <div class="container">
+
+    <div class="intro">
+      <p class="small-text typing">Tengo algo especial para ti...</p>
+
+      <h1 class="title">🎉 Feliz Cumpleaños 🎂</h1>
+
+      <p class="message">
+        Hoy es un día súper especial porque nació una personita muy increíble 💖<br><br>
+        Gracias por existir, por las risas, los recuerdos y todos los momentos.
+        Espero que este nuevo año de vida esté lleno de felicidad, metas cumplidas,
+        aventuras y muchísima paz ✨
+      </p>
+
+      <button class="btn" onclick="startSurprise()">Abrir sorpresa ✨</button>
+    </div>
+
+    <div class="gallery" id="gallery" style="display:none;">
+
+
+      <div class="photo">
+        <img src="2.jpg" alt="foto">
+      </div>
+
+      <div class="photo">
+        <img src="3.jpg" alt="foto">
+      </div>
+
+      <div class="photo">
+        <img src="1.jpg" alt="foto">
+      </div>
+
+      <div class="photo">
+        <img src="alv.jpg" alt="foto">
+      </div>
+
+    </div>
+
+    <div class="footer">
+      Hecho con ❤️ especialmente para ti
+    </div>
+
+  </div>
+
+  <!-- CAMBIA LA MUSICA -->
+  <audio id="music" autoplay loop>
+    <source src="musica.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+
+    // ESTRELLAS
+    const starsContainer = document.getElementById('stars');
+
+    for(let i=0;i<120;i++){
+      const star = document.createElement('div');
+      star.classList.add('star');
+
+      star.style.left = Math.random() * 100 + 'vw';
+      star.style.top = Math.random() * 100 + 'vh';
+      star.style.animationDuration = (Math.random()*3 + 2) + 's';
+
+      starsContainer.appendChild(star);
+    }
+
+    // CONFETI
+    function createConfetti(){
+      for(let i=0;i<150;i++){
+        const confetti = document.createElement('div');
+        confetti.classList.add('confetti');
+
+        confetti.style.left = Math.random() * 100 + 'vw';
+        confetti.style.background = `hsl(${Math.random()*360},100%,60%)`;
+        confetti.style.width = confetti.style.height = Math.random()*10 + 5 + 'px';
+        confetti.style.animationDuration = Math.random()*3 + 2 + 's';
+
+        document.body.appendChild(confetti);
+
+        setTimeout(()=>{
+          confetti.remove();
+        },5000);
+      }
+    }
+
+    function startSurprise(){
+      createConfetti();
+
+      document.getElementById('gallery').style.display = 'grid';
+
+      const music = document.getElementById('music');
+      music.play().catch(()=>{});
+
+      window.scrollTo({
+        top:document.body.scrollHeight,
+        behavior:'smooth'
+      });
+    }
+
+  </script>
+
+</body>
+</html>
